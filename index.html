@@ -116,7 +116,7 @@
   .range { flex: 1; height: 4px; background: var(--rule); border-radius: 2px; position: relative; min-width: calc(var(--u) * 3); }
   .range i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: linear-gradient(90deg, #8fb6d6, var(--warm)); }
 
-  .status { position: fixed; bottom: calc(var(--u) * .8); right: calc(var(--u) * 4); color: var(--dim); font-size: calc(var(--u) * 1.5); }
+  .status { position: absolute; bottom: calc(var(--u) * .8); right: calc(var(--u) * 4); color: var(--dim); font-size: calc(var(--u) * 1.5); }
   .status.offline { color: #e07a6a; }
 
   /* Portrait */
@@ -143,10 +143,52 @@
     .d .r { width: 100%; justify-content: center; }
     .range { display: none; }
   }
+
+  /* Pages (glisser pour changer) */
+  html, body { overscroll-behavior: none; }
+  .pages { position: fixed; top: 0; left: 0; height: 100vh; width: 200vw; display: flex; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+  .pages.p2 { transform: translateX(-100vw); }
+  .page { width: 100vw; height: 100vh; flex: none; position: relative; overflow: hidden; }
+  .dots { position: fixed; bottom: calc(var(--u) * 1.1); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); }
+  .dots i.on { background: var(--dim); }
+
+  /* Carte de pluie */
+  .map { position: absolute; inset: 0; background: #1b1c1f; }
+  #tiles { position: absolute; inset: 0; }
+  #tiles img { position: absolute; width: 256px; height: 256px; filter: brightness(.95) contrast(1.05); }
+  #rainCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }
+  .home { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2.5px solid var(--warm); background: var(--bg); }
+  .home b { position: absolute; left: 20px; top: -6px; white-space: nowrap; color: var(--ink); font-weight: 500; font-size: calc(var(--u) * 2); text-shadow: 0 0 4px #000, 0 0 8px #000; }
+  .ring { position: absolute; border: 1px dashed rgba(239,233,223,.28); border-radius: 50%; }
+  .ring span { position: absolute; top: -.7em; left: 50%; transform: translateX(-50%); color: var(--dim); font-size: calc(var(--u) * 1.5); background: rgba(20,21,23,.7); padding: 0 4px; }
+  .map-head { position: absolute; top: 0; left: 0; right: 0; padding: calc(var(--u) * 3) calc(var(--u) * 4) calc(var(--u) * 6);
+              background: linear-gradient(rgba(20,21,23,.92), rgba(20,21,23,0)); display: flex; justify-content: space-between; align-items: flex-start; }
+  .map-time { font-size: calc(var(--u) * 7); font-weight: 300; line-height: 1; margin-top: calc(var(--u) * .8); }
+  .map-sub { color: var(--dim); font-size: calc(var(--u) * 2.4); margin-top: calc(var(--u) * .6); }
+  .legend { display: flex; gap: calc(var(--u) * 1.6); align-items: center; color: var(--dim); font-size: calc(var(--u) * 1.7); }
+  .legend span { white-space: nowrap; }
+  .head-r { text-align: right; }
+  .head-r .credit { margin-top: calc(var(--u) * 1); }
+  .legend i { display: inline-block; width: calc(var(--u) * 2.4); height: calc(var(--u) * 1.2); margin-right: 5px; vertical-align: middle; }
+  .map-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: calc(var(--u) * 6) calc(var(--u) * 4) calc(var(--u) * 3.5);
+              background: linear-gradient(rgba(20,21,23,0), rgba(20,21,23,.95) 45%); }
+  .timeline { display: flex; align-items: flex-end; gap: 3px; height: calc(var(--u) * 6); }
+  .timeline div { flex: 1; background: var(--rule); min-height: 3px; border-radius: 1px; transition: background .2s; }
+  .timeline div.wet { background: rgba(111,180,232,.55); }
+  .timeline div.on { background: var(--warm); }
+  .tl-ticks { display: flex; justify-content: space-between; color: var(--dim); font-size: calc(var(--u) * 1.7); margin-top: 4px; }
+  .credit { color: #6b6863; font-size: calc(var(--u) * 1.4); }
+  @media (orientation: portrait) {
+    .map-head { flex-direction: column; gap: calc(var(--u) * 1.5); }
+    .head-r { text-align: left; }
+  }
+  .map-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: calc(var(--u) * 3); }
 </style>
 </head>
 <body>
-<main class="app">
+<div class="pages" id="pages">
+<main class="app page">
   <header class="top">
     <div><span class="clock" id="clock">--:--</span><span class="date" id="date"></span></div>
     <div class="place"><b>Saint-Martin-de-Bréthencourt</b><span id="sun"></span></div>
@@ -198,8 +240,39 @@
 
   <section class="hours" id="hours"></section>
   <section class="days" id="days"></section>
+  <div class="status" id="status"></div>
 </main>
-<div class="status" id="status"></div>
+
+<section class="page" id="mapPage">
+  <div class="map" id="map">
+    <div id="tiles"></div>
+    <canvas id="rainCanvas"></canvas>
+    <div id="overlay"></div>
+    <div class="map-msg" id="mapMsg">Chargement de la carte…</div>
+  </div>
+  <div class="map-head">
+    <div>
+      <div class="k">Pluie · 4 h à venir</div>
+      <div class="map-time" id="mapTime">--</div>
+      <div class="map-sub" id="mapSub"></div>
+    </div>
+    <div class="head-r">
+      <div class="legend">
+        <span><i style="background:#8cc8f0"></i>Faible</span>
+        <span><i style="background:#2f86d6"></i>Modérée</span>
+        <span><i style="background:#f2c94c"></i>Forte</span>
+        <span><i style="background:#e0533d"></i>Très forte</span>
+      </div>
+      <div class="credit">© OpenStreetMap · © CARTO · prévision AROME via Open-Meteo, pas un radar</div>
+    </div>
+  </div>
+  <div class="map-foot">
+    <div class="timeline" id="timeline"></div>
+    <div class="tl-ticks" id="tlTicks"></div>
+  </div>
+</section>
+</div>
+<div class="dots" id="dots"><i class="on"></i><i></i></div>
 
 <script>
 "use strict";
@@ -467,5 +540,6 @@ load(); setInterval(load, REFRESH_MIN * 60 * 1000);
 keepAwake();
 setInterval(function () { var d = new Date(); if (d.getHours() === 3 && d.getMinutes() === 0) location.reload(); }, 60 * 1000);
 </script>
+<script src="map.js"></script>
 </body>
 </html>
