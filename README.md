@@ -10,7 +10,9 @@
 | Rafraîchissement | 10 min (`REFRESH_MIN`) |
 | Écran assombri | 22 h → 6 h (`NIGHT_FROM`, `NIGHT_TO`) |
 
-Affiche : heure, température, ressenti, vent/rafales, humidité, pression, pluie au quart d'heure sur 2 h, courbe 24 h, prévisions 5 jours. Hors ligne : garde les dernières données.
+Affiche : heure, température, ressenti, vent/rafales, humidité, baromètre à aiguille (tendance sur 3 h, aiguille pointillée = il y a 3 h), pluie au quart d'heure sur 2 h, pluie tombée sur 7 jours, prévisions heure par heure et sur 5 jours. Hors ligne : garde les dernières données.
+
+> Pluie passée et pression = valeurs du modèle (analyse Open-Meteo), pas un pluviomètre ni un baromètre physique. Bonne tendance, pas une mesure au mm près.
 
 ## Installation sur le téléphone
 
