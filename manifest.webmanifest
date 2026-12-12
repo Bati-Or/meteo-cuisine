@@ -1,0 +1,12 @@
+{
+  "name": "Météo cuisine",
+  "short_name": "Météo",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0f2741",
+  "theme_color": "#0f2741",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
