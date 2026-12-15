@@ -156,7 +156,7 @@
   /* Carte de pluie */
   .map { position: absolute; inset: 0; background: #1b1c1f; }
   #tiles { position: absolute; inset: 0; }
-  #tiles img { position: absolute; width: 256px; height: 256px; filter: brightness(.95) contrast(1.05); }
+  #tiles img { position: absolute; width: 256px; height: 256px; filter: invert(1) hue-rotate(180deg) grayscale(.6) brightness(.75) contrast(.9); }
   #rainCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .85; }
   .home { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2.5px solid var(--warm); background: var(--bg); }
   .home b { position: absolute; left: 20px; top: -6px; white-space: nowrap; color: var(--ink); font-weight: 500; font-size: calc(var(--u) * 2); text-shadow: 0 0 4px #000, 0 0 8px #000; }
@@ -263,7 +263,7 @@
         <span><i style="background:#f2c94c"></i>Forte</span>
         <span><i style="background:#e0533d"></i>Très forte</span>
       </div>
-      <div class="credit">© OpenStreetMap · © CARTO · prévision AROME via Open-Meteo, pas un radar</div>
+      <div class="credit">© contributeurs OpenStreetMap · prévision AROME via Open-Meteo, pas un radar</div>
     </div>
   </div>
   <div class="map-foot">

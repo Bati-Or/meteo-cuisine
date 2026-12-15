@@ -1,6 +1,6 @@
 // Page 2 : carte de la pluie prévue sur 4 h autour de la maison.
 // Données : Open-Meteo (modèle Météo-France AROME) sur une grille de points.
-// Fond : tuiles CARTO « dark » (OpenStreetMap). Rien n'est installé, tout est ici.
+// Fond : tuiles OpenStreetMap (sans clé), assombries en CSS. Rien n'est installé, tout est ici.
 (function () {
   "use strict";
 
@@ -44,12 +44,10 @@
 
   function drawBase() {
     var v = view, t = $("tiles"), html = "";
-    var retina = (window.devicePixelRatio || 1) > 1 ? "@2x" : "";
     var tx0 = Math.floor(v.x0 / 256), tx1 = Math.floor((v.x0 + v.W) / 256);
     var ty0 = Math.floor(v.y0 / 256), ty1 = Math.floor((v.y0 + v.H) / 256);
     for (var tx = tx0; tx <= tx1; tx++) for (var ty = ty0; ty <= ty1; ty++) {
-      var sub = "abcd".charAt((tx + ty) & 3);
-      html += '<img alt="" src="https://' + sub + '.basemaps.cartocdn.com/dark_all/' + v.z + '/' + tx + '/' + ty + retina + '.png" ' +
+      html += '<img alt="" src="https://tile.openstreetmap.org/' + v.z + '/' + tx + '/' + ty + '.png" ' +
         'style="left:' + Math.round(tx * 256 - v.x0) + 'px;top:' + Math.round(ty * 256 - v.y0) + 'px">';
     }
     t.innerHTML = html;

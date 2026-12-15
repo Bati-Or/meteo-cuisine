@@ -31,7 +31,7 @@ Glisser vers la gauche (ou toucher les points en bas) pour l'afficher. Ouvrir di
 |---|---|
 | Données | Grille 12 × 12 points autour de la maison, pluie au ¼ h sur 4 h, modèle AROME (`meteofrance_seamless`) |
 | Actualisation | 30 min (`MAP_REFRESH_MIN` dans `map.js`) → ~7 000 appels/jour + ~150 pour la page 1 |
-| Fond | Tuiles CARTO « dark » © OpenStreetMap, © CARTO |
+| Fond | Tuiles OpenStreetMap (sans clé), assombries en CSS |
 | Rotation auto | Si de la pluie est prévue sur la carte : page 1 pendant 45 s, carte pendant 20 s. Sinon reste sur la page 1. `AUTO_ROTATE = false` pour la couper. |
 | Repère | Rond orange = coordonnées `LAT`/`LON`, cercles à 5 et 10 km |
 
